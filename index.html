@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loup-Garou P2P</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Bienvenue dans Loup-Garou !</h1>
+    
+    <div id="home-screen">
+        <h3>Créer une partie</h3>
+        <input type="text" id="host-name-input" placeholder="Votre pseudo d'hôte">
+        <button id="create-game-btn">Créer une partie</button>
+        <hr>
+        <div id="join-game-div">
+            <h3>Rejoindre une partie</h3>
+            <input type="text" id="game-code-input" placeholder="Code de la partie">
+            <button id="join-game-btn">Rejoindre une partie</button>
+        </div>
+    </div>
+    
+    <div id="game-lobby" style="display:none;">
+        <h2>Lobby de la partie</h2>
+        <p>Code : <span id="lobby-code"></span></p>
+        <ul id="player-list"></ul>
+        <button id="start-game-btn">Lancer la partie</button>
+    </div>
+
+    <div id="game-container" style="display:none;">
+        <h2 id="current-phase">Phase de jour</h2>
+        <p id="timer">Temps restant : 5:00</p>
+        <p id="player-role"></p>
+        
+        <div id="chat-section">
+            <h3>Discussions du village</h3>
+            <div id="messages-display"></div>
+            <input type="text" id="message-input" placeholder="Tapez votre message...">
+            <button id="send-message-btn">Envoyer</button>
+        </div>
+        
+        <div id="wolf-chat-section" style="display:none;">
+            <h3>Discussions des Loups-Garous</h3>
+            <div id="wolf-messages-display"></div>
+            <input type="text" id="wolf-message-input" placeholder="Chuchotez à vos confrères...">
+            <button id="wolf-send-message-btn">Envoyer</button>
+        </div>
+
+        <div id="action-section">
+            <h3>Actions</h3>
+            <ul id="vote-list"></ul>
+            <ul id="action-list"></ul>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
